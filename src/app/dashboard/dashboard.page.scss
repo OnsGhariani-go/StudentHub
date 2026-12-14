@@ -1,0 +1,51 @@
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 12px 0 20px;
+
+  h2 {
+    margin: 12px 0 4px;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    margin: 0 0 12px;
+    color: var(--ion-color-medium);
+    font-size: 0.9rem;
+  }
+}
+
+.avatar-box {
+  width: 108px;
+  height: 108px;
+  border: 3px solid var(--ion-color-primary);
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-light);
+
+  ion-icon {
+    font-size: 52px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.photo-actions {
+  display: flex;
+  gap: 10px;
+}
+
+ion-input {
+  margin-top: 14px;
+}
+
+.save-btn {
+  margin-top: 20px;
+}
