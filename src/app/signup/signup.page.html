@@ -1,13 +1,86 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>signup</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Inscription</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">signup</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <h2 class="ion-text-center">Créer un compte</h2>
+
+  <ion-input
+    label="Nom"
+    labelPlacement="floating"
+    fill="outline"
+    [(ngModel)]="user.lastName"
+  ></ion-input>
+
+  <ion-input
+    label="Prénom"
+    labelPlacement="floating"
+    fill="outline"
+    [(ngModel)]="user.firstName"
+  ></ion-input>
+
+  <ion-input
+    label="Date de naissance"
+    labelPlacement="floating"
+    fill="outline"
+    type="date"
+    [(ngModel)]="user.birthDate"
+  ></ion-input>
+
+  <ion-input
+    label="Études"
+    labelPlacement="floating"
+    fill="outline"
+    [(ngModel)]="user.studies"
+  ></ion-input>
+
+  <ion-input
+    label="Téléphone"
+    labelPlacement="floating"
+    fill="outline"
+    type="tel"
+    [(ngModel)]="user.phone"
+  ></ion-input>
+
+  <ion-input
+    label="Adresse de maison"
+    labelPlacement="floating"
+    fill="outline"
+    [(ngModel)]="user.address"
+  ></ion-input>
+
+  <ion-input
+    label="Email"
+    labelPlacement="floating"
+    fill="outline"
+    type="email"
+    [(ngModel)]="user.email"
+  ></ion-input>
+
+  <ion-input
+    label="Mot de passe"
+    labelPlacement="floating"
+    fill="outline"
+    type="password"
+    [(ngModel)]="user.password"
+  ></ion-input>
+
+  <ion-input
+    label="Confirmer le mot de passe"
+    labelPlacement="floating"
+    fill="outline"
+    type="password"
+    [(ngModel)]="user.confirm"
+  ></ion-input>
+
+  <ion-button expand="block" color="success" (click)="signup()">S'inscrire</ion-button>
+
+  <p class="ion-text-center">
+    Déjà inscrit ? <a routerLink="/login">Se connecter</a>
+  </p>
 </ion-content>
