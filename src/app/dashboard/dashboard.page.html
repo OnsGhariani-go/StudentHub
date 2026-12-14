@@ -1,13 +1,124 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>dashboard</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard Étudiant</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">dashboard</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  @if (currentUser(); as user) {
+    <div class="profile-header">
+      <ion-avatar class="avatar-box">
+        @if (draftAvatar) {
+          <img [src]="draftAvatar" alt="Photo étudiant" />
+        } @else {
+          <div class="avatar-placeholder">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+        }
+      </ion-avatar>
+
+      <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+      <p class="subtitle">{{ user.studies }}</p>
+
+      <div class="photo-actions">
+        <ion-button size="small" fill="outline" (click)="pickPhoto('gallery')">
+          <ion-icon slot="start" name="image-outline"></ion-icon>
+          Galerie
+        </ion-button>
+        <ion-button size="small" fill="outline" (click)="pickPhoto('camera')">
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          Photographier
+        </ion-button>
+      </div>
+
+      <input
+        #fileInput
+        type="file"
+        accept="image/*"
+        hidden
+        (change)="onFileSelected($event)"
+      />
+    </div>
+
+    <!-- Champs fixes : Nom, Prénom, Date de naissance, Études -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Champs fixes (non modifiables)</ion-card-title>
+      </ion-card-header>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+          <ion-label>
+            <p>Nom</p>
+            <h3>{{ user.lastName }}</h3>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+          <ion-label>
+            <p>Prénom</p>
+            <h3>{{ user.firstName }}</h3>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="calendar-outline"></ion-icon>
+          <ion-label>
+            <p>Date de naissance</p>
+            <h3>{{ user.birthDate }}</h3>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="school-outline"></ion-icon>
+          <ion-label>
+            <p>Études</p>
+            <h3>{{ user.studies }}</h3>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <!-- Champs changeables : Téléphone, E-mail, Location / Adresse de maison -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Champs modifiables</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-input
+          label="Téléphone"
+          labelPlacement="floating"
+          fill="outline"
+          type="tel"
+          [(ngModel)]="draftPhone"
+        ></ion-input>
+
+        <ion-input
+          label="E-mail"
+          labelPlacement="floating"
+          fill="outline"
+          type="email"
+          [(ngModel)]="draftEmail"
+        ></ion-input>
+
+        <ion-input
+          label="Location / Adresse de maison"
+          labelPlacement="floating"
+          fill="outline"
+          [(ngModel)]="draftAddress"
+        ></ion-input>
+
+        <ion-button expand="block" class="save-btn" (click)="saveChanges()">
+          <ion-icon slot="start" name="save-outline"></ion-icon>
+          Enregistrer
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  }
 </ion-content>
