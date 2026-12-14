@@ -1,25 +1,26 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Accueil</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="home-content ion-padding">
+  <div class="hero-card">
+    <div class="brand-badge">Espace Étudiant • Ionic & Angular</div>
 
-<ion-content class="ion-padding">
-  <div class="hero">
-    <div class="logo">
-      <ion-icon name="phone-portrait-outline"></ion-icon>
+    <div class="logo-frame">
+      <img src="assets/studenthub-logo.jpg" alt="Logo StudentHub" class="brand-logo" />
     </div>
+
     <h1>StudentHub</h1>
-    <p>Connectez-vous à votre espace étudiant ou créez un compte.</p>
+    <p class="hero-subtitle">
+      Gère ton profil étudiant, mets à jour tes coordonnées et personnalise ta photo en toute simplicité.
+    </p>
 
-    <ion-button expand="block" routerLink="/login">
-      <ion-icon slot="start" name="log-in-outline"></ion-icon>
-      Login
-    </ion-button>
+    <div class="actions">
+      <ion-button expand="block" shape="round" class="btn-login" routerLink="/login">
+        <ion-icon slot="start" name="log-in-outline"></ion-icon>
+        Se connecter
+      </ion-button>
 
-    <ion-button expand="block" fill="outline" (click)="goToSignup()">
-      <ion-icon slot="start" name="person-add-outline"></ion-icon>
-      Sign up
-    </ion-button>
+      <ion-button expand="block" shape="round" fill="outline" class="btn-signup" (click)="goToSignup()">
+        <ion-icon slot="start" name="person-add-outline"></ion-icon>
+        Créer un compte
+      </ion-button>
+    </div>
   </div>
 </ion-content>

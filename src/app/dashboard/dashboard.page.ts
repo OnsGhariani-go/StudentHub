@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, effect, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -18,6 +18,7 @@ import {
   IonItem,
   IonLabel,
   IonInput,
+  IonBadge,
   ToastController,
 } from '@ionic/angular';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -56,14 +57,13 @@ import { UserService } from '../services/user';
     IonItem,
     IonLabel,
     IonInput,
+    IonBadge,
   ],
 })
 export class DashboardPage {
   private userService = inject(UserService);
   private router = inject(Router);
   private toastCtrl = inject(ToastController);
-
-  @ViewChild('fileInput') fileInput?: ElementRef<HTMLInputElement>;
 
   currentUser = this.userService.currentUser;
 
@@ -98,7 +98,7 @@ export class DashboardPage {
   async pickPhoto(sourceType: 'gallery' | 'camera') {
     try {
       const photo = await Camera.getPhoto({
-        quality: 80,
+        quality: 85,
         allowEditing: false,
         resultType: CameraResultType.DataUrl,
         source: sourceType === 'camera' ? CameraSource.Camera : CameraSource.Photos,
@@ -108,22 +108,11 @@ export class DashboardPage {
         this.draftAvatar = photo.dataUrl;
       }
     } catch {
-      this.fileInput?.nativeElement.click();
+      await this.presentToast(
+        'Caméra ou galerie non autorisée ou indisponible sur cet appareil.',
+        'warning'
+      );
     }
-  }
-
-  onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        this.draftAvatar = reader.result;
-      }
-    };
-    reader.readAsDataURL(file);
   }
 
   async saveChanges() {
